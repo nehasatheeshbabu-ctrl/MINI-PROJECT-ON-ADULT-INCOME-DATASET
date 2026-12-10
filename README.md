@@ -1,1 +1,93 @@
-# MINI-PROJECT-ON-ADULT-INCOME-DATASET
+# Adult-Income-Analytics
+
+## 1. Dataset Selection
+
+### Project Domain
+Socioeconomic & Income Analytics
+
+### Dataset Description
+The project uses an Adult Income Dataset containing demographic, educational, employment, and financial records for income analysis. It supports the exploration of income distribution (`<=50K` vs. `>50K`), age demographics, education levels, working hours, and net capital trends across 48,790 records.
+
+### Dataset Source
+* **Dataset:** `Adult Income Dataset.xlsx` (Sheet: `adult`)
+* **Format:** Excel (`.xlsx`)
+* **Dataset Type:** Census / Demographic Income Data (48,790 records, 18 columns)
+
+### Reason for Selection
+The dataset was selected because of its relevance to socioeconomic and workforce income analytics and its suitability for practising data preprocessing, cleaning, transformation, and visualization. The raw dataset contained duplicate entries, placeholder missing values (`?`), inconsistent text formatting, and raw numerical fields requiring derived categorical features, providing opportunities to practise data-quality assessment and handling.
+
+### Project Tools
+* **Microsoft Excel** – Data cleaning, preprocessing, feature engineering, sorting/filtering, and PivotTable summarization
+* **Power BI** – Data modelling, DAX calculations, and interactive dashboard development
+
+---
+
+## 2. Data Preprocessing Using Microsoft Excel
+
+Data preprocessing is performed on the raw Adult dataset to improve data quality, maintain consistency, and prepare the data for further analysis in Power BI.
+
+The following activities are carried out using Microsoft Excel:
+
+### 2.1 Duplicate Removal
+* Open the raw dataset in Microsoft Excel.
+* Select the entire dataset (`A1:O48843`), including the column headers.
+* Navigate to the **Data** tab and select **Remove Duplicates** from the **Data Tools** group.
+* Select all columns to be considered when identifying duplicate records.
+* Ensure that **My data has headers** is selected.
+* Click **OK** to remove duplicate records.
+* Review the confirmation message to identify how many duplicate values were removed and how many unique records remain (`48,790` unique records).
+
+### 2.2 Missing Value Handling
+* Used **Home → Find & Select → Replace** (`Ctrl + H`) and column filters to identify placeholder missing entries (`?`) across categorical columns (`workclass`, `occupation`, `native-country`).
+* Replaced `?` entries with `"Unknown"` so missing categories remain explicit and clean for grouping.
+* Verified via **Home → Find & Select → Go To Special → Blanks** that no unintended blank cells remained in the dataset.
+
+### 2.3 Data Standardization
+Inspected columns for inconsistent text entries, leading/trailing spaces, and inconsistent header formatting. Standardized categorical text values using Excel's `TRIM()` function and **Find & Replace** (`Ctrl + H`), and standardized all 18 column headers (`A1:R1`) to clean uppercase labels (`AGE`, `WORKCLASS`, `FINAL WEIGHT`, `EDUCATION`, `EDUCATION NUM`, `MARITAL STATUS`, `OCCUPATION`, `RELATIONSHIP`, `RACE`, `GENDER`, `CAPITAL GAIN`, `CAPITAL LOSS`, `HOURS PER WEEK`, `NATIVE COUNTRY`, `INCOME`, `NET CAPITAL`, `AGE GROUP`, `WORK TYPE`) using `UPPER()` followed by **Paste Special → Values**.
+
+### 2.4 Creating Calculated Fields
+
+#### a. Net Capital Calculation
+1. Insert a new column named **`NET CAPITAL`** in Column `P` (next to `INCOME`).
+2. Select cell `P2` under `NET CAPITAL`.
+3. Enter the subtraction formula to compute net capital gain/loss per individual:
+   ```excel
+   =K2-L2
+
+ * Press Enter and copy the formula down to row 48,791 (Ctrl + D).
+ * Verify the calculated net capital values against CAPITAL GAIN (K) and CAPITAL LOSS (L).
+b. Age Group Classification
+ * Insert a new column named AGE GROUP in Column Q.
+ * Select cell Q2 under AGE GROUP.
+ * Enter the nested IF() formula to classify individuals into age groups:
+   =IF(A2<30,"Young",IF(A2<=50,"Middle-Aged","Senior"))
+
+ * Press Enter and apply the formula to all remaining records (Q2:Q48791) using Ctrl + D.
+ * Verify the age group classifications against the original AGE column (A).
+| Age Condition | Age Group |
+|---|---|
+| Below 30 (< 30) | Young |
+| 30 to 50 (30 – 50) | Middle-Aged |
+| Above 50 (> 50) | Senior |
+c. Work Type Classification
+ * Insert a new column named WORK TYPE in Column R.
+ * Select cell R2 under WORK TYPE.
+ * Enter the nested IF() formula to classify weekly working hours (HOURS PER WEEK in Column M):
+   =IF(M2<40,"Part-Time",IF(M2=40,"Full-Time","Overtime"))
+
+ * Press Enter and apply the formula to all remaining records (R2:R48791) using Ctrl + D.
+ * Verify the generated work type categories against the original HOURS PER WEEK column (M).
+| Hours Per Week Condition | Work Type |
+|---|---|
+| Below 40 (< 40) | Part-Time |
+| Equal to 40 (= 40) | Full-Time |
+| Above 40 (> 40) | Overtime |
+2.5 Filtering and Sorting
+ * Enabled filters across A1:R48791 via Data → Filter (Ctrl + Shift + L).
+ * Filtered INCOME (Column O) to inspect <=50K and >50K subsets, then restored (Select All) so all 48,790 records remained visible.
+ * Sorted the dataset by NET CAPITAL (Column P) from smallest to largest (-4356 upward) while verifying that all row attributes stayed aligned.
+2.6 Pivot Table Summarization
+ * Created a PivotTable on a separate summary worksheet (Pivot Summary) from adult!$A$1:$R$48791 via Insert → PivotTable.
+ * Configured Rows: AGE GROUP, Columns: INCOME, and Values: Count of AGE, filtering out (blank) labels.
+ * Verified that the Grand Total equaled 48,790 records (24,500 Middle-Aged, 9,807 Senior, 14,483 Young; 37,109 earning <=50K and 11,681 earning >50K).
+
