@@ -91,3 +91,63 @@ c. Work Type Classification
  * Configured Rows: AGE GROUP, Columns: INCOME, and Values: Count of AGE, filtering out (blank) labels.
  * Verified that the Grand Total equaled 48,790 records (24,500 Middle-Aged, 9,807 Senior, 14,483 Young; 37,109 earning <=50K and 11,681 earning >50K).
 
+Adult Income Analysis – Data Visualization Dashboard
+
+1. Project Overview
+
+This project focuses on analyzing the Adult Income Dataset using Microsoft Excel and Power BI. The main objective is to understand income patterns and identify the factors influencing individuals' income levels through interactive data visualization.
+
+2. Project Objective
+
+- To clean and preprocess the raw dataset using Excel.
+- To analyze income distribution and patterns.
+- To create an interactive dashboard using Power BI.
+- To identify meaningful insights from the dataset through visualizations.
+
+3. Tools and Technologies Used
+
+- Microsoft Excel: Data cleaning and preprocessing.
+- Microsoft Power BI: Data visualization and dashboard creation.
+- GitHub: Project storage and documentation.
+
+4. Data Preprocessing
+
+The dataset was prepared using Microsoft Excel by performing the following operations:
+
+- Removing duplicate records.
+- Handling missing values.
+- Standardizing data formats.
+- Creating calculated fields where required.
+- Filtering and sorting data.
+
+5. Dashboard Visualizations
+
+An interactive Power BI dashboard was developed with the following visualizations:
+
+- KPI Cards: Total Records, High Income Count, High Income Percentage and Average Working Hours per Week.
+- Education-wise Income Analysis: Compares income across different education levels.
+- Age Group-wise Income Analysis: Analyzes income distribution among different age groups.
+- Workclass-wise Income Analysis: Shows income patterns across different working classes.
+- Income Distribution: Displays the distribution of individuals earning above and below $50K.
+- Marital Status Distribution: Represents the distribution of individuals based on marital status.
+- Gender-wise Income Comparison: Compares income levels between male and female individuals.
+- Interactive Slicers: Gender, Workclass and Marital Status filters.
+
+6. Key Insights
+
+- A larger proportion of individuals earn $50K or below.
+- Approximately 23.85% of individuals earn more than $50K.
+- The Middle-Aged group has the highest number of records.
+- Male records are higher than female records in the dataset.
+
+7. Project Outcome
+
+The project demonstrates how data preprocessing and visualization techniques can be used to transform raw data into meaningful information. The interactive dashboard helps users explore income patterns and understand relationships between different demographic and employment factors.
+
+8. Conclusion
+
+The Adult Income Analysis project provides a clear understanding of income distribution using Excel and Power BI. The dashboard presents important information through KPIs, charts and interactive filters, making data analysis easier and more effective.
+
+---
+
+
