@@ -147,8 +147,7 @@ The project demonstrates how data preprocessing and visualization techniques can
 8. Conclusion
 
 The Adult Income Analysis project provides a clear understanding of income distribution using Excel and Power BI. The dashboard presents important information through KPIs, charts and interactive filters, making data analysis easier and more effective.
-<img width="1222" height="692" alt="IMAGE" src="https://github.com/user-attachments/assets/3a2d5c84-b00e-4a4c-88b4-0a7b728db00b" />
+<img width="1323" height="741" alt="IMAGE" src="https://github.com/user-attachments/assets/8cacf378-785a-4796-b9a6-2ae472db36a7" />
 
----
 
 
